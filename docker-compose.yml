@@ -1,0 +1,26 @@
+services:
+
+  backend:
+    build:
+      context: ./dof-java
+    container_name: dof-java
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/data/productsDB
+    volumes:
+      - java-data:/data
+
+  frontend:
+    build:
+      context: ./dof-react
+      args:
+        REACT_APP_BASE_URL: http://localhost:8080
+    container_name: dof-react
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  java-data:
